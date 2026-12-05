@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduTrack | Student Management</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">E</div>
+                <div>
+                    <h3>EduTrack</h3>
+                    <span>Education System</span>
+                </div>
+            </div>
+
+            <div class="sidebar-title">القائمة الرئيسية</div>
+
+            <a href="#dashboard" class="nav-link active">
+                <span>▦</span>
+                لوحة التحكم
+            </a>
+
+            <a href="#addStudent" class="nav-link">
+                <span>＋</span>
+                إضافة طالب
+            </a>
+
+            <a href="#students" class="nav-link">
+                <span>♙</span>
+                الطلاب
+            </a>
+
+            <a href="#mercy" class="nav-link">
+                <span>✦</span>
+                لجنة الرأفة
+            </a>
+
+            <div class="sidebar-bottom">
+                <div class="admin-avatar">TA</div>
+                <div>
+                    <strong>Admin Panel</strong>
+                    <small>Student Manager</small>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+
+        <main class="main-content" id="dashboard">
+
+            <!-- Topbar -->
+
+            <header class="topbar">
+
+                <div>
+                    <span class="top-label">EDUCATION / DASHBOARD</span>
+                    <h2>لوحة التحكم</h2>
+                </div>
+
+                <div class="top-profile">
+                    <div class="online-dot"></div>
+                    <span>النظام يعمل</span>
+                    <div class="profile-icon">A</div>
+                </div>
+
+            </header>
+
+            <!-- Welcome -->
+
+            <section class="welcome-card">
+
+                <div>
+                    <span class="welcome-label">STUDENT MANAGEMENT SYSTEM</span>
+
+                    <h1>مرحباً بك في <span>EduTrack</span></h1>
+
+                    <p>
+                        قم بإدارة نتائج الطلاب ومتابعة الأداء الدراسي
+                        من مكان واحد.
+                    </p>
+                </div>
+
+                <div class="welcome-decoration">✦</div>
+
+            </section>
+
+            <!-- Statistics -->
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>إجمالي الطلاب</span>
+                        <div class="stat-icon purple">♙</div>
+                    </div>
+
+                    <h2 id="totalStudents">0</h2>
+                    <small>عدد الطلاب المسجلين</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>الطلاب الناجحون</span>
+                        <div class="stat-icon green">✓</div>
+                    </div>
+
+                    <h2 id="passedStudents">0</h2>
+                    <small>متوسط 50 درجة أو أكثر</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>الطلاب المتعثرون</span>
+                        <div class="stat-icon red">!</div>
+                    </div>
+
+                    <h2 id="failedStudents">0</h2>
+                    <small>متوسط أقل من 50 درجة</small>
+                </div>
+
+            </section>
+
+            <!-- Add Student -->
+
+            <section class="content-card" id="addStudent">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span class="section-label">STUDENT REGISTRATION</span>
+                        <h3>تسجيل طالب جديد</h3>
+                    </div>
+
+                    <div class="heading-symbol">＋</div>
+
+                </div>
+
+                <div class="line"></div>
+
+                <div id="errorBox" class="alert alert-danger d-none"></div>
+
+                <div id="successBox" class="alert alert-success d-none"></div>
+
+                <form id="studentForm">
+
+                    <div class="row g-3">
+
+                        <div class="col-12">
+                            <label for="studentName">اسم الطالب</label>
+
+                            <input
+                                type="text"
+                                id="studentName"
+                                class="form-control"
+                                placeholder="اكتب اسم الطالب هنا">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="subject1">المادة الأولى</label>
+
+                            <input
+                                type="number"
+                                id="subject1"
+                                class="form-control"
+                                placeholder="0 - 100"
+                                min="0"
+                                max="100">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="subject2">المادة الثانية</label>
+
+                            <input
+                                type="number"
+                                id="subject2"
+                                class="form-control"
+                                placeholder="0 - 100"
+                                min="0"
+                                max="100">
+                        </div>
+
+                        <div class="col-md-4">
+                            <label for="subject3">المادة الثالثة</label>
+
+                            <input
+                                type="number"
+                                id="subject3"
+                                class="form-control"
+                                placeholder="0 - 100"
+                                min="0"
+                                max="100">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="attendance">نسبة الحضور %</label>
+
+                            <input
+                                type="number"
+                                id="attendance"
+                                class="form-control"
+                                placeholder="0 - 100"
+                                min="0"
+                                max="100">
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button type="submit" class="primary-btn">
+                            ＋ إضافة الطالب
+                        </button>
+
+                        <button type="reset" class="secondary-btn">
+                            إعادة تعيين
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Students Table -->
+
+            <section class="content-card" id="students">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span class="section-label">STUDENT RECORDS</span>
+                        <h3>سجل الطلاب</h3>
+                    </div>
+
+                    <div class="heading-symbol">▤</div>
+
+                </div>
+
+                <div class="line"></div>
+
+                <div class="table-responsive">
+
+                    <table class="table">
+
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>اسم الطالب</th>
+                                <th>المادة 1</th>
+                                <th>المادة 2</th>
+                                <th>المادة 3</th>
+                                <th>الحضور</th>
+                                <th>المتوسط</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentsList">
+
+                            <tr>
+                                <td colspan="8" class="empty-row">
+                                    لا توجد بيانات حتى الآن
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- Mercy Committee -->
+
+            <section class="content-card mercy-section" id="mercy">
+
+                <div class="card-heading">
+
+                    <div>
+                        <span class="section-label">MERCY COMMITTEE</span>
+                        <h3>لجنة الرأفة</h3>
+                        <p>معالجة الطلاب الذين يتراوح متوسطهم بين 40 و49</p>
+                    </div>
+
+                    <div class="heading-symbol gold">✦</div>
+
+                </div>
+
+                <div class="line"></div>
+
+                <div class="mercy-info">
+                    <div class="mercy-icon">★</div>
+
+                    <div>
+                        <strong>نظام درجات الرأفة</strong>
+                        <p>
+                            سيتم إضافة 5 درجات إلى متوسط كل طالب مستحق للرأفة.
+                        </p>
+                    </div>
+                </div>
+
+                <button id="mercyBtn" class="mercy-btn">
+                    ✦ تفعيل لجنة الرأفة
+                </button>
+
+                <div id="reportBox" class="report-box">
+
+                    <div class="empty-report">
+                        <div>▤</div>
+                        <h4>التقرير النهائي</h4>
+                        <p>قم بتفعيل لجنة الرأفة لعرض النتائج</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer>
+                EduTrack Student Management System © 2026
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="js/main.js"></script>
+
+</body>
+</html>
